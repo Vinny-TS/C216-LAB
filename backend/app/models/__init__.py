@@ -1,4 +1,4 @@
-from app.models.book import Book
+from app.models.playlist import Playlist, PlaylistTrack
+from app.models.song import Song
 
-__all__ = ["Book"]
-
+__all__ = ["Playlist", "PlaylistTrack", "Song"]

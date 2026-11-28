@@ -9,6 +9,7 @@ Create Date: 2026-10-16 19:55:00.000000
 from collections.abc import Sequence
 
 import sqlalchemy as sa
+
 from alembic import op
 
 # revision identifiers, used by Alembic.
@@ -35,4 +36,3 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     op.drop_table("books")
-

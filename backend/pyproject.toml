@@ -1,7 +1,7 @@
 [project]
-name = "c216"
+name = "ritmo"
 version = "0.1.0"
-description = ""
+description = "Catálogo de músicas e organização de playlists — projeto final C216"
 authors = [
     {name = "Vinicius Silva",email = "vivisec007@gmail.com"}
 ]
@@ -11,11 +11,12 @@ dependencies = [
     "uvicorn (>=0.52.4,<0.53.0)",
     "sqlalchemy (>=2.0.0,<3.0.0)",
     "psycopg[binary] (>=3.0.0,<4.0.0)",
-    "alembic (>=1.13.0,<2.0.0)"
+    "alembic (>=1.13.0,<2.0.0)",
+    "tzdata (>=2025.1)"
 ]
 
 [tool.ruff]
-extend-exclude = ["alembic/versions"]
+line-length = 100
 
 
 [tool.poetry]
@@ -28,7 +29,8 @@ build-backend = "poetry.core.masonry.api"
 [dependency-groups]
 dev = [
     "pytest (>=9.1.1,<10.0.0)",
-    "httpx (>=0.28.1,<0.29.0)"
+    "httpx (>=0.28.1,<0.29.0)",
+    "ruff (>=0.14.0,<1.0.0)"
 ]
 
 [tool.pytest.ini_options]
