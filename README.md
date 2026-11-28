@@ -168,6 +168,6 @@ Os workflows executam em push para `projeto-final`/`main` e em PR para `main`. B
 
 A entrega utiliza a branch `projeto-final`, com commits separados por backend, frontend, testes, infraestrutura, CI e documentação. O PR para `main` permanece aberto para avaliação. Consulte a aba Checks para os resultados da versão publicada.
 
-**Vídeo demonstrativo: pendente de gravação e publicação pelo aluno.** Inclua aqui o link acessível e envie os links de repositório, PR e vídeo no Teams até **28/11/2026**.
+**Vídeo demonstrativo:** https://www.youtube.com/watch?v=7I3f4Sh-c5I
 
 Confira a [análise do PDF](docs/analise-requisitos.md) e as [evidências de validação](docs/validacao.md).
