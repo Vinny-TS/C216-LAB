@@ -1,68 +1,42 @@
-name: CI Frontend
-
+name: CI Frontend e E2E PostgreSQL
 on:
   push:
-    branches: [ "main", "aulas", "pratica-*" ]
-    paths:
-      - "frontend/**"
-      - "backend/**"
-      - "docker-compose.yml"
-      - "Makefile"
-      - ".github/workflows/ci-frontend.yml"
+    branches: [main, projeto-final]
   pull_request:
-    branches: [ "main", "aulas" ]
-    paths:
-      - "frontend/**"
-      - "backend/**"
-      - "docker-compose.yml"
-      - "Makefile"
-      - ".github/workflows/ci-frontend.yml"
-
+    branches: [main]
 jobs:
   frontend:
-    name: Biome, Vitest, Build e Playwright
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: frontend
     steps:
-      - name: Checkout do Repositório
-        uses: actions/checkout@v4
-
-      - name: Configurar Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: "npm"
+          cache: npm
           cache-dependency-path: frontend/package-lock.json
-
-      - name: Instalar Dependências
-        run: npm ci
-
-      - name: Lint (Biome)
-        run: npm run lint
-
-      - name: Verificação de Formatação (Biome)
-        run: npm run format:check
-
-      - name: Testes Unitários e Integração (Vitest)
-        run: npm run test
-
-      - name: Build de Produção
-        run: npm run build
-
-      - name: Instalar Navegadores do Playwright
-        run: npx playwright install --with-deps chromium
-
-      - name: Testes E2E Full-stack (Playwright)
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Subir stack e executar E2E real
         working-directory: .
         run: make e2e
-
-      - name: Upload Playwright Report
-        if: failure()
+      - name: Logs dos serviços
+        if: always()
+        working-directory: .
+        run: docker compose logs --no-color
+      - name: Relatório Playwright
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: playwright-report
           path: frontend/playwright-report/
-          retention-days: 7
-
+          if-no-files-found: ignore
+      - name: Encerrar stack
+        if: always()
+        working-directory: .
+        run: docker compose down
