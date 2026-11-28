@@ -2,14 +2,14 @@ from collections.abc import Iterator
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
+import app.models
 from app.database.base import Base
 from app.database.session import get_db
 from app.main import app
-from app.services.book import seed_sample_books
 
 
 @pytest.fixture
@@ -24,11 +24,13 @@ def client() -> Iterator[TestClient]:
         connect_args={"check_same_thread": False},
         poolclass=StaticPool,
     )
+
+    @event.listens_for(engine, "connect")
+    def enable_foreign_keys(connection, _):
+        connection.execute("PRAGMA foreign_keys=ON")
+
     Base.metadata.create_all(engine)
     TestingSession = sessionmaker(bind=engine, autoflush=False)
-
-    with TestingSession() as seed_session:
-        seed_sample_books(seed_session)
 
     def override_get_db():
         db = TestingSession()
@@ -45,12 +47,12 @@ def client() -> Iterator[TestClient]:
 
 
 @pytest.fixture
-def book_payload() -> dict:
+def song_payload() -> dict:
     return {
-        "title": "Grande Sertao: Veredas",
-        "author": "Joao Guimaraes Rosa",
-        "year": 1956,
-        "pages": 624,
-        "genre": "Romance",
-        "price": 79.9,
+        "title": "Tempo Perdido",
+        "artist": "Legião Urbana",
+        "album": "Dois",
+        "year": 1986,
+        "genre": "Rock",
+        "duration_seconds": 302,
     }
